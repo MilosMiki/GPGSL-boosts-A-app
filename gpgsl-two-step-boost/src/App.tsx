@@ -1,9 +1,11 @@
 // src/App.tsx
 import { useState, useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Login from "./components/Login";
 import BoostPicker from "./components/BoostPicker";
 import CalendarPicker from "./components/CalendarPicker";
 import PmForm from "./components/PmForm";
+import Anketa from "./components/Anketa";
 import { LoginResponse } from "./types";
 import { FaCheck } from "react-icons/fa";
 import "./App.css";
@@ -213,7 +215,13 @@ export default function App() {
   }
 
   return (
-    <div className={`form-container ${cancelMode ? "cancel-mode" : ""}`}>
+    <Router>
+      <Routes>
+        <Route path="/anketa" element={<Anketa />} />
+        <Route
+          path="*"
+          element={
+            <div className={`form-container ${cancelMode ? "cancel-mode" : ""}`}>
       <h1 className="text-center">
         {cancelMode
           ? boostInfo && useCurrentGP
@@ -324,6 +332,10 @@ export default function App() {
           MilosMiki/GPGSL-boosts
         </a>
       </div>
-    </div>
+            </div>
+          }
+        />
+      </Routes>
+    </Router>
   );
 }
