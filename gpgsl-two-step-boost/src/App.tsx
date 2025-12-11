@@ -221,117 +221,120 @@ export default function App() {
         <Route
           path="*"
           element={
-            <div className={`form-container ${cancelMode ? "cancel-mode" : ""}`}>
-      <h1 className="text-center">
-        {cancelMode
-          ? boostInfo && useCurrentGP
-            ? "Three Step Cancel"
-            : "Four Step Cancel"
-          : boostInfo && useCurrentGP
-          ? "Three Step Boost"
-          : "Four Step Boost"}
-      </h1>
-
-      {/* Progress bar */}
-      <div className="progressbar">
-        <div
-          className="progress"
-          style={{
-            width: `${
-              (Math.min(step, steps.length - 1) / (steps.length - 1)) * 100
-            }%`,
-          }}
-        ></div>
-
-        {steps.map((stepItem, index) => {
-          const isFinalCircle = index === steps.length - 1;
-          const isCompleted = index < step;
-          const isFinalAndDone = isFinalCircle && step === steps.length;
-
-          return (
             <div
-              key={index}
-              className={`progress-step ${
-                index <= step ? "progress-step-active" : ""
-              }`}
-              data-title={stepItem.title}
+              className={`form-container ${cancelMode ? "cancel-mode" : ""}`}
             >
-              {isFinalAndDone || isCompleted ? <FaCheck /> : index + 1}
-            </div>
-          );
-        })}
-      </div>
+              <h1 className="text-center">
+                {cancelMode
+                  ? boostInfo && useCurrentGP
+                    ? "Three Step Cancel"
+                    : "Four Step Cancel"
+                  : boostInfo && useCurrentGP
+                  ? "Three Step Boost"
+                  : "Four Step Boost"}
+              </h1>
 
-      {error && <div className="error-message">{error}</div>}
+              {/* Progress bar */}
+              <div className="progressbar">
+                <div
+                  className="progress"
+                  style={{
+                    width: `${
+                      (Math.min(step, steps.length - 1) / (steps.length - 1)) *
+                      100
+                    }%`,
+                  }}
+                ></div>
 
-      {/* Steps */}
-      <div className="form-steps">
-        {step < steps.length ? (
-          steps.map((stepItem, index) => (
-            <div
-              key={index}
-              className={`form-step ${
-                index === step ? "form-step-active" : ""
-              }`}
-            >
-              {stepItem.component}
+                {steps.map((stepItem, index) => {
+                  const isFinalCircle = index === steps.length - 1;
+                  const isCompleted = index < step;
+                  const isFinalAndDone = isFinalCircle && step === steps.length;
 
-              {index > 0 && index < steps.length - 1 && (
-                <div className="btns-group">
-                  <button
-                    type="button"
-                    className="btn btn-prev"
-                    onClick={prevStep}
-                  >
-                    Previous
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-next"
-                    onClick={nextStep}
-                  >
-                    Next
-                  </button>
-                </div>
-              )}
+                  return (
+                    <div
+                      key={index}
+                      className={`progress-step ${
+                        index <= step ? "progress-step-active" : ""
+                      }`}
+                      data-title={stepItem.title}
+                    >
+                      {isFinalAndDone || isCompleted ? <FaCheck /> : index + 1}
+                    </div>
+                  );
+                })}
+              </div>
 
-              {index === steps.length - 1 && (
-                <div className="btns-group">
-                  <button
-                    type="button"
-                    className="btn btn-prev"
-                    onClick={prevStep}
-                  >
-                    Previous
-                  </button>
-                </div>
-              )}
-            </div>
-          ))
-        ) : (
-          <div className="form-step form-step-active success-message">
-            <h2>✅ Boost successfully sent to GPGSL!</h2>
-            <p>Thank you for your submission.</p>
-          </div>
-        )}
-      </div>
-      <div className="credits">
-        App version 0.2.1
-        <br />
-        Contact:{" "}
-        <a href="mailto:milos.ancevski@student.um.si">
-          milos.ancevski@student.um.si
-        </a>
-        <br />
-        GitHub:{" "}
-        <a
-          href="https://github.com/MilosMiki/GPGSL-boosts/tree/master/gpgsl-two-step-boost"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          MilosMiki/GPGSL-boosts
-        </a>
-      </div>
+              {error && <div className="error-message">{error}</div>}
+
+              {/* Steps */}
+              <div className="form-steps">
+                {step < steps.length ? (
+                  steps.map((stepItem, index) => (
+                    <div
+                      key={index}
+                      className={`form-step ${
+                        index === step ? "form-step-active" : ""
+                      }`}
+                    >
+                      {stepItem.component}
+
+                      {index > 0 && index < steps.length - 1 && (
+                        <div className="btns-group">
+                          <button
+                            type="button"
+                            className="btn btn-prev"
+                            onClick={prevStep}
+                          >
+                            Previous
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-next"
+                            onClick={nextStep}
+                          >
+                            Next
+                          </button>
+                        </div>
+                      )}
+
+                      {index === steps.length - 1 && (
+                        <div className="btns-group">
+                          <button
+                            type="button"
+                            className="btn btn-prev"
+                            onClick={prevStep}
+                          >
+                            Previous
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  ))
+                ) : (
+                  <div className="form-step form-step-active success-message">
+                    <h2>✅ Boost successfully sent to GPGSL!</h2>
+                    <p>Thank you for your submission.</p>
+                  </div>
+                )}
+              </div>
+              <div className="credits">
+                App version 0.2.1
+                <br />
+                Contact:{" "}
+                <a href="mailto:milos.ancevski@student.um.si">
+                  milos.ancevski@student.um.si
+                </a>
+                <br />
+                GitHub:{" "}
+                <a
+                  href="https://github.com/MilosMiki/GPGSL-boosts/tree/master/gpgsl-two-step-boost"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  MilosMiki/GPGSL-boosts
+                </a>
+              </div>
             </div>
           }
         />
